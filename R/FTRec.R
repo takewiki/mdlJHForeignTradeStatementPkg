@@ -52,6 +52,7 @@ FTRec_basetable_truncate <- function(erp_token) {
   #收款退款单
   sql6 = paste0("  truncate table  rds_t_ForeignTradeStatement_arRefundbill_base   ")
   tsda::sql_delete2(token =erp_token ,sql_str = sql6)
+  print(1)
 
   res =TRUE
   return(res)
@@ -114,6 +115,8 @@ WHERE FCustomerName='",FCustomerName,"'   AND FDate BETWEEN '",FStartDate,"' AND
   ")
   tsda::sql_insert2(token =erp_token ,sql_str = sql6)
 
+  print(2)
+
   res =TRUE
   return(res)
 
@@ -134,12 +137,12 @@ WHERE FCustomerName='",FCustomerName,"'   AND FDate BETWEEN '",FStartDate,"' AND
 FTRec_ForeignTradeStatement_truncate <- function(erp_token) {
 
   sql1 = paste0("
-truncate table truncate table rds_src_t_ForeignTradeStatement_base
+truncate table  rds_src_t_ForeignTradeStatement_base
                ")
   tsda::sql_delete2(token =erp_token ,sql_str  = sql1)
 
   sql2 = paste0("
-truncate table truncate table rds_t_ForeignTradeStatement
+truncate table  rds_t_ForeignTradeStatement
                ")
   tsda::sql_delete2(token =erp_token ,sql_str  = sql2)
   res =TRUE
@@ -296,14 +299,14 @@ FTRec_Calculate <- function(erp_token,FStartDate,FEndDate,FCustomerName,FSettleO
 
 #' 查询外贸对账单
 #'
-#' @param dms_token 第二个参数
+#' @param erp_token 第二个参数
 #'
 #' @return 两个数的和
 #' @export
 #'
 #' @examples
-#' ManagerConfirm_view
-FTRec_view <- function(erp_sql) {
+#' FTRec_view
+FTRec_view <- function(erp_token) {
   sql = paste0("
 
 SELECT
@@ -332,10 +335,10 @@ SELECT
     FUnreceivedBalance AS 未收余额,
     FUninvoicedBalance AS 未票余额
 FROM rds_t_ForeignTradeStatement
-ORDER BY FDataSourceNo, FSettleOrgName, FCustomerName, FContractNo, FDate, FBillNo;
+ORDER BY FDataSourceNo, FSettleOrgName, FCustomerName, FContractNo, FDate, FBillNo
 
                ")
-  res = tsda::sql_select2(token =dms_token ,sql = sql)
+  res = tsda::sql_select2(token =erp_token ,sql = sql)
   return(res)
 
 }

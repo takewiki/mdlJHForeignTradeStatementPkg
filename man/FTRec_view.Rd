@@ -4,10 +4,10 @@
 \alias{FTRec_view}
 \title{查询外贸对账单}
 \usage{
-FTRec_view(erp_sql)
+FTRec_view(erp_token)
 }
 \arguments{
-\item{dms_token}{第二个参数}
+\item{erp_token}{第二个参数}
 }
 \value{
 两个数的和
@@ -16,5 +16,5 @@ FTRec_view(erp_sql)
 查询外贸对账单
 }
 \examples{
-ManagerConfirm_view
+FTRec_view
 }
