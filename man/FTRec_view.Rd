@@ -4,10 +4,12 @@
 \alias{FTRec_view}
 \title{查询外贸对账单}
 \usage{
-FTRec_view(erp_token)
+FTRec_view(erp_token, FStartDate, FEndDate, FCustomerName, FSettleOrgNumber)
 }
 \arguments{
 \item{erp_token}{第二个参数}
+
+\item{FSettleOrgNumber}{}
 }
 \value{
 两个数的和
