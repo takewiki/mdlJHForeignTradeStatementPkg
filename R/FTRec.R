@@ -15,7 +15,7 @@
 #' FTRec_view
 FTRec_view <- function(erp_token,FStartDate,FEndDate,FCustomerName,FSettleOrgNumber) {
   sql = paste0("
-exec rds_proc_ForeignTradeStatement_view '",FStartDate,"','",FEndDate,"','",FCustomerName,"','",FSettleOrgNumber,"'
+exec rds_proc_ForeignTradeStatement_view '",FStartDate,"','",FEndDate,"',N'",FCustomerName,"','",FSettleOrgNumber,"'
 
                ")
   res = tsda::sql_select2(token =erp_token ,sql = sql)

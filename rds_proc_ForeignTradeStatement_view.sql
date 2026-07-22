@@ -1,6 +1,6 @@
 
 
---exec rds_proc_ForeignTradeStatement_view '2023-01-01','2026-07-13','CONG TY TNHH HONGSHENG MAOYI',''
+-- exec rds_proc_ForeignTradeStatement_view '2025-01-01','2026-07-13',N'Joint Stock Company «LIKK»',''
 
 alter proc rds_proc_ForeignTradeStatement_view (@FStartDate DATE,@FEndDate   DATE ,@FCustomerName  NVARCHAR(100),@FSettleOrgNumber NVARCHAR(100)) as
 begin
@@ -29,19 +29,23 @@ truncate table  rds_t_ForeignTradeStatement
 -- 销售订单
 INSERT INTO rds_t_ForeignTradeStatement_salOrder_base
 SELECT * FROM rds_vw_ForeignTradeStatement_salOrder_base
-WHERE FCustomerName = @FCustomerName  AND FDate BETWEEN '2025-01-01' AND @FEndDate
+WHERE FCustomerName = @FCustomerName
+AND FDate <= @FEndDate
+-- AND FDate BETWEEN '2025-01-01' AND @FEndDate
 
 -- 销售出库
 INSERT INTO rds_t_ForeignTradeStatement_salOutStock_base
 SELECT * FROM rds_vw_ForeignTradeStatement_salOutStock_base
 WHERE FCustomerName = @FCustomerName
-  AND FDate BETWEEN '2025-01-01' AND @FEndDate;
+AND FDate <= @FEndDate
+-- AND FDate BETWEEN '2025-01-01' AND @FEndDate
 
 -- 销售退货
 INSERT INTO rds_t_ForeignTradeStatement_salReturnStock_base
 SELECT * FROM rds_vw_ForeignTradeStatement_salReturnStock_base
 WHERE FCustomerName = @FCustomerName
-  AND FDate BETWEEN '2025-01-01' AND @FEndDate;
+AND FDate <= @FEndDate
+-- AND FDate BETWEEN '2025-01-01' AND @FEndDate
 
 -- 应收单
 INSERT INTO rds_t_ForeignTradeStatement_arReceivable_base
@@ -161,7 +165,7 @@ SELECT
     FReceiveAmount,
     FReceiveOriginalCurrency,
     -- 重新计算未收余额，覆盖原字段名
-    SUM(FUnreceivedBalance + FOutAmount + FAdjustAmount - FReceiveAmount)
+    SUM(FUnreceivedBalance + FOutAmount + FAdjustAmount - FReceiveOriginalCurrency)
         OVER (ORDER BY FNumber ROWS UNBOUNDED PRECEDING) AS FUnreceivedBalance,
     -- 重新计算未票余额，覆盖原字段名
     SUM(FUninvoicedBalance + FOutAmount - FInvoiceAmount)
@@ -201,8 +205,9 @@ SELECT
     FReceiveAmount AS 收款金额,
     FReceiveOriginalCurrency AS 收款原币,
     FUnreceivedBalance AS 未收余额,
-    FUninvoicedBalance AS 未票余额,
 	FInvoiceAmount AS 开票金额,
+    FUninvoicedBalance AS 未票余额,
+
     cast(GETDATE() as date) AS 操作日期
 FROM rds_t_ForeignTradeStatement
 WHERE FDate >= @FStartDate AND FCustomerName = FCustomerName
@@ -210,7 +215,6 @@ ORDER BY  FContractNo,FDate,FSettleOrgName,FDatasourceno ,FCustomerMaterialName
 
 
 end
-
 
 
 
