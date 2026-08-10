@@ -3,3 +3,5 @@
 export(Adjust_upload)
 export(Adjust_view)
 export(FTRec_view)
+export(arReceivebillAdjust_upload)
+export(arReceivebillAdjust_view)
